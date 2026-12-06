@@ -1,0 +1,1898 @@
+================================================================================
+                    C PROGRAMMING PRACTICAL SLIP SOLUTIONS
+  Selected Slips: 1, 2, 5, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19,
+                  20, 21, 22, 23, 28, 30
+================================================================================
+
+
+================================================================================
+SLIP 1
+================================================================================
+
+Q1) Write a 'C' program to read an integer and display the message as
+    "Positive Number", "Negative Number" or "Zero Value" depending on the
+    value of the given number. Use ternary operator.               [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+
+    (n > 0) ? printf("Positive Number") :
+    (n < 0) ? printf("Negative Number") :
+              printf("Zero Value");
+
+    return 0;
+}
+
+Sample Output:
+Enter an integer: -5
+Negative Number
+
+--------------------------------------------------------------------------------
+
+Q2) Write a 'C' program to display the sum of both the diagonal elements of
+    a matrix.                                                       [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a[10][10], n, i, j, d1 = 0, d2 = 0;
+    printf("Enter order of matrix: ");
+    scanf("%d", &n);
+
+    printf("Enter matrix elements:\n");
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n; j++) {
+            scanf("%d", &a[i][j]);
+        }
+    }
+
+    for (i = 0; i < n; i++) {
+        d1 += a[i][i];
+        d2 += a[i][n - 1 - i];
+    }
+
+    printf("Left Diagonal Sum = %d\nRight Diagonal Sum = %d", d1, d2);
+    return 0;
+}
+
+Sample Output:
+Enter order of matrix: 3
+Enter matrix elements:
+1 2 3
+4 5 6
+7 8 9
+Left Diagonal Sum = 15
+Right Diagonal Sum = 15
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu-driven program using Switch case to calculate the following:
+    1. Area of circle
+    2. Area of square
+    3. Exit                                                         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int ch;
+    float r, s;
+
+    do {
+        printf("\n1. Area of Circle  2. Area of Square  3. Exit\nChoice: ");
+        scanf("%d", &ch);
+
+        switch (ch) {
+            case 1:
+                printf("Enter radius: ");
+                scanf("%f", &r);
+                printf("Area = %.2f\n", 3.14 * r * r);
+                break;
+            case 2:
+                printf("Enter side: ");
+                scanf("%f", &s);
+                printf("Area = %.2f\n", s * s);
+                break;
+            case 3:
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (ch != 3);
+
+    return 0;
+}
+
+Sample Output:
+1. Area of Circle  2. Area of Square  3. Exit
+Choice: 1
+Enter radius: 7
+Area = 153.86
+
+
+================================================================================
+SLIP 2
+================================================================================
+
+Q1) Write a 'C' program to accept the values of two sides of a shape. Check
+    whether it is a square or rectangle. Display its area.          [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    float a, b;
+    printf("Enter two sides: ");
+    scanf("%f %f", &a, &b);
+
+    if (a == b)
+        printf("Square, Area = %.2f", a * a);
+    else
+        printf("Rectangle, Area = %.2f", a * b);
+
+    return 0;
+}
+
+Sample Output:
+Enter two sides: 10 5
+Rectangle, Area = 50.00
+
+--------------------------------------------------------------------------------
+
+Q2) Write a 'C' program to read 'n' integers in an array. Display alternate
+    elements of that array.                                         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a[50], n, i;
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Alternate elements: ");
+    for (i = 0; i < n; i += 2)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+Sample Output:
+Enter n: 6
+Enter elements: 10 20 30 40 50 60
+Alternate elements: 10 30 50
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu driven program to perform the following operations on a
+    character type variable without using standard library functions:
+    i.   Convert it to uppercase
+    ii.  Convert it to lowercase
+    iii. Exit                                                       [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    char c;
+    int ch;
+
+    printf("Enter a character: ");
+    scanf(" %c", &c);
+
+    do {
+        printf("\n1. Uppercase  2. Lowercase  3. Exit\nChoice: ");
+        scanf("%d", &ch);
+
+        switch (ch) {
+            case 1:
+                printf("Result = %c\n", (c >= 'a' && c <= 'z') ? c - 32 : c);
+                break;
+            case 2:
+                printf("Result = %c\n", (c >= 'A' && c <= 'Z') ? c + 32 : c);
+                break;
+            case 3:
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (ch != 3);
+
+    return 0;
+}
+
+Sample Output:
+Enter a character: m
+1. Uppercase  2. Lowercase  3. Exit
+Choice: 1
+Result = M
+
+
+================================================================================
+SLIP 5
+================================================================================
+
+Q1) Write a 'C' program to check whether a given character is a VOWEL or
+    CONSONANT using switch-case statement.                          [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    char ch;
+    printf("Enter a character: ");
+    scanf(" %c", &ch);
+
+    switch (ch) {
+        case 'a': case 'e': case 'i': case 'o': case 'u':
+        case 'A': case 'E': case 'I': case 'O': case 'U':
+            printf("Vowel");
+            break;
+        default:
+            printf("Consonant");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter a character: E
+Vowel
+
+--------------------------------------------------------------------------------
+
+Q2) Write a recursive function to find the factorial of a given number.
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+int fact(int n) {
+    if (n <= 1)
+        return 1;
+    return n * fact(n - 1);
+}
+
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    printf("Factorial = %d", fact(n));
+    return 0;
+}
+
+Sample Output:
+Enter number: 5
+Factorial = 120
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu driven program, accept a number from the user and perform
+    following options:
+    1. Factorial of a number
+    2. Check if the number is Odd or Even
+    3. Exit                                                         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, ch, i, f;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    do {
+        printf("\n1. Factorial  2. Odd/Even  3. Exit\nChoice: ");
+        scanf("%d", &ch);
+
+        switch (ch) {
+            case 1:
+                f = 1;
+                for (i = 1; i <= n; i++)
+                    f *= i;
+                printf("Factorial = %d\n", f);
+                break;
+            case 2:
+                printf(n % 2 == 0 ? "Even\n" : "Odd\n");
+                break;
+            case 3:
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (ch != 3);
+
+    return 0;
+}
+
+Sample Output:
+Enter number: 6
+1. Factorial  2. Odd/Even  3. Exit
+Choice: 1
+Factorial = 720
+
+
+================================================================================
+SLIP 8
+================================================================================
+
+Q1) Write a program to accept an integer and check if it is prime or not.
+                                                                    [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i, flag = 1;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    if (n < 2)
+        flag = 0;
+
+    for (i = 2; i <= n / 2; i++) {
+        if (n % i == 0) {
+            flag = 0;
+            break;
+        }
+    }
+
+    printf(flag ? "Prime" : "Not Prime");
+    return 0;
+}
+
+Sample Output:
+Enter number: 17
+Prime
+
+--------------------------------------------------------------------------------
+
+Q2) Write a program to accept seconds (SS) of time (HH:MM:SS) as integer and
+    print the equivalent time in hours, minutes and seconds use auto storage
+    class variable. (Hint: 7322sec. = 2hrs 2min 2sec)                [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    auto int s, h, m;
+    printf("Enter seconds: ");
+    scanf("%d", &s);
+
+    h = s / 3600;
+    m = (s % 3600) / 60;
+    s = s % 60;
+
+    printf("%d hrs %d min %d sec", h, m, s);
+    return 0;
+}
+
+Sample Output:
+Enter seconds: 7322
+2 hrs 2 min 2 sec
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a program, which accepts a number n and displays each digit in
+    words. Example: 6702 Output = Six-Seven-Zero-Two.
+    (Use appropriate storage class variable)                        [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    auto int n, rev = 0, len = 0;
+    char *words[] = {
+        "Zero", "One", "Two", "Three", "Four",
+        "Five", "Six", "Seven", "Eight", "Nine"
+    };
+
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    if (n == 0) {
+        printf("Zero");
+        return 0;
+    }
+
+    while (n > 0) {
+        rev = rev * 10 + n % 10;
+        n /= 10;
+        len++;
+    }
+
+    while (len-- > 0) {
+        printf("%s", words[rev % 10]);
+        if (len > 0)
+            printf("-");
+        rev /= 10;
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter number: 6702
+Six-Seven-Zero-Two
+
+
+================================================================================
+SLIP 9
+================================================================================
+
+Q1) Write a program to accept an integer and reverse the number.
+    Example: Input: 123, Output 321.                                [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, rev = 0;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    while (n != 0) {
+        rev = rev * 10 + n % 10;
+        n /= 10;
+    }
+
+    printf("Reverse = %d", rev);
+    return 0;
+}
+
+Sample Output:
+Enter number: 123
+Reverse = 321
+
+--------------------------------------------------------------------------------
+
+Q2) Write a program to display sum of series 1 + 1/2 + 1/3 + ... + 1/n using
+    auto variable.                                                  [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    auto int n, i;
+    auto float sum = 0.0;
+
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+        sum += 1.0 / i;
+
+    printf("Sum = %.2f", sum);
+    return 0;
+}
+
+Sample Output:
+Enter n: 5
+Sum = 2.28
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a program to accept characters till the user enters # and count
+    total number of alphabets, line and digits entered
+    (Use static variable).                                          [20 Marks]
+
+#include <stdio.h>
+#include <ctype.h>
+
+int main() {
+    char ch;
+    static int a = 0, d = 0, l = 0;
+
+    printf("Enter text (# to stop):\n");
+    while ((ch = getchar()) != '#') {
+        if (isalpha(ch))
+            a++;
+        else if (isdigit(ch))
+            d++;
+        else if (ch == '\n')
+            l++;
+    }
+
+    printf("Alphabets = %d  Digits = %d  Lines = %d", a, d, l);
+    return 0;
+}
+
+Sample Output:
+Enter text (# to stop):
+A2B5
+C7#
+Alphabets = 3  Digits = 3  Lines = 1
+
+
+================================================================================
+SLIP 10
+================================================================================
+
+Q1) Write a program to display the first n Fibonacci numbers.
+    (1 1 2 3 5 ......)                                              [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i, a = 1, b = 1, c;
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        printf("%d ", a);
+        c = a + b;
+        a = b;
+        b = c;
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter n: 8
+1 1 2 3 5 8 13 21
+
+--------------------------------------------------------------------------------
+
+Q2) Write a program to accept numbers till a negative number is entered, count
+    the total numbers entered and calculate sum of list of numbers.
+    (Use appropriate storage class variable)                        [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    auto int n, count = 0, sum = 0;
+    printf("Enter numbers (negative to stop): ");
+
+    while (1) {
+        scanf("%d", &n);
+        if (n < 0)
+            break;
+        sum += n;
+        count++;
+    }
+
+    printf("Count = %d, Sum = %d", count, sum);
+    return 0;
+}
+
+Sample Output:
+Enter numbers (negative to stop): 10 20 30 40 -1
+Count = 4, Sum = 100
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a function to accept n numbers and print the Sum of Even and the
+    Product of Odd Digits. (Use extern and static storage class variable)
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+int evenSum = 0;
+
+void calc(int n) {
+    extern int evenSum;
+    static int oddProd = 1;
+    int i, num;
+
+    for (i = 1; i <= n; i++) {
+        scanf("%d", &num);
+        if (num % 2 == 0)
+            evenSum += num;
+        else
+            oddProd *= num;
+    }
+
+    printf("Even Sum = %d, Odd Product = %d", evenSum, oddProd);
+}
+
+int main() {
+    int n;
+    printf("Enter n and numbers: ");
+    scanf("%d", &n);
+    calc(n);
+    return 0;
+}
+
+Sample Output:
+Enter n and numbers: 5 2 3 4 5 6
+Even Sum = 12, Odd Product = 15
+
+
+================================================================================
+SLIP 11
+================================================================================
+
+Q1) Write a program to accept a number and calculate the factorial of a
+    number.                                                         [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i, f = 1;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+        f *= i;
+
+    printf("Factorial = %d", f);
+    return 0;
+}
+
+Sample Output:
+Enter number: 5
+Factorial = 120
+
+--------------------------------------------------------------------------------
+
+Q2) Write a program to accept number from user and calculate the sum of digits
+    of a number and the process is repeated till the number reduces to a
+    single digit number. (Use appropriate storage class variable)
+    (Example: 679 = 6+7+9 = 22 = 2+2 = 4)                           [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    auto int n, sum;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    while (n >= 10) {
+        sum = 0;
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+        n = sum;
+    }
+
+    printf("Single digit = %d", n);
+    return 0;
+}
+
+Sample Output:
+Enter number: 679
+Single digit = 4
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a program to display all Armstrong numbers between 1 and 500.
+    (An Armstrong number is a number such that the sum of cube of digits =
+    number itself Ex. 153 = 1*1*1 + 5*5*5 + 3*3*3).
+    (Use static storage class variable).                            [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    static int n, t, d, sum;
+
+    for (n = 1; n <= 500; n++) {
+        t = n;
+        sum = 0;
+        while (t > 0) {
+            d = t % 10;
+            sum += d * d * d;
+            t /= 10;
+        }
+        if (sum == n)
+            printf("%d ", n);
+    }
+
+    return 0;
+}
+
+Sample Output:
+1 153 370 371 407
+
+
+================================================================================
+SLIP 12
+================================================================================
+
+Q1) Write a program to accept two integers x and n and compute x^n. [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int x, n, i, p = 1;
+    printf("Enter x and n: ");
+    scanf("%d %d", &x, &n);
+
+    for (i = 1; i <= n; i++)
+        p *= x;
+
+    printf("Result = %d", p);
+    return 0;
+}
+
+Sample Output:
+Enter x and n: 2 5
+Result = 32
+
+--------------------------------------------------------------------------------
+
+Q2) Write a menu driven program, which accepts two integers and an operator
+    as a character (+ - * /), performs the corresponding operation and
+    displays the result.                                            [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    char op;
+
+    printf("Enter two numbers and operator (+ - * /): ");
+    scanf("%d %d %c", &a, &b, &op);
+
+    switch (op) {
+        case '+':
+            printf("Result = %d", a + b);
+            break;
+        case '-':
+            printf("Result = %d", a - b);
+            break;
+        case '*':
+            printf("Result = %d", a * b);
+            break;
+        case '/':
+            if (b != 0)
+                printf("Result = %.2f", (float)a / b);
+            else
+                printf("Division by zero not possible");
+            break;
+        default:
+            printf("Invalid operator");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter two numbers and operator (+ - * /): 10 5 +
+Result = 15
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu driven C program which has following options to check whether
+    number is:
+    1. Positive or negative
+    2. Prime or not
+    3. Even or odd
+    4. Exit                                                         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, ch, i, flag;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    do {
+        printf("\n1. Pos/Neg  2. Prime  3. Even/Odd  4. Exit\nChoice: ");
+        scanf("%d", &ch);
+
+        switch (ch) {
+            case 1:
+                printf(n >= 0 ? "Positive\n" : "Negative\n");
+                break;
+            case 2:
+                flag = (n > 1);
+                for (i = 2; i <= n / 2; i++) {
+                    if (n % i == 0) {
+                        flag = 0;
+                        break;
+                    }
+                }
+                printf(flag ? "Prime\n" : "Not Prime\n");
+                break;
+            case 3:
+                printf(n % 2 == 0 ? "Even\n" : "Odd\n");
+                break;
+            case 4:
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (ch != 4);
+
+    return 0;
+}
+
+Sample Output:
+Enter number: 7
+1. Pos/Neg  2. Prime  3. Even/Odd  4. Exit
+Choice: 2
+Prime
+
+
+================================================================================
+SLIP 13
+================================================================================
+
+Q1) Write a program to accept a number and print the multiplication table of
+    number.                                                         [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= 10; i++)
+        printf("%d x %d = %d\n", n, i, n * i);
+
+    return 0;
+}
+
+Sample Output:
+Enter number: 5
+5 x 1 = 5
+5 x 2 = 10
+...
+5 x 10 = 50
+
+--------------------------------------------------------------------------------
+
+Q2) Write a menu driven program using a switch case to accept the week day as
+    number from user and display Monday to Sunday.                  [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int d;
+    printf("Enter day (1-7): ");
+    scanf("%d", &d);
+
+    switch (d) {
+        case 1: printf("Monday");    break;
+        case 2: printf("Tuesday");   break;
+        case 3: printf("Wednesday"); break;
+        case 4: printf("Thursday");  break;
+        case 5: printf("Friday");    break;
+        case 6: printf("Saturday");  break;
+        case 7: printf("Sunday");    break;
+        default: printf("Invalid");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter day (1-7): 3
+Wednesday
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu driven C program using switch-case that accepts integer
+    number from user and do the following operations on number:
+    a) Sum of the digits of number
+    b) Product of the digits of the number
+    c) Exit                                                         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, t, sum, prod;
+    char ch;
+
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    do {
+        printf("\na. Sum  b. Product  c. Exit\nChoice: ");
+        scanf(" %c", &ch);
+
+        t = (n < 0) ? -n : n;
+        sum = 0;
+        prod = (t == 0) ? 0 : 1;
+
+        while (t > 0) {
+            sum += t % 10;
+            prod *= t % 10;
+            t /= 10;
+        }
+
+        switch (ch) {
+            case 'a':
+            case 'A':
+                printf("Sum = %d\n", sum);
+                break;
+            case 'b':
+            case 'B':
+                printf("Product = %d\n", prod);
+                break;
+            case 'c':
+            case 'C':
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (ch != 'c' && ch != 'C');
+
+    return 0;
+}
+
+Sample Output:
+Enter number: 234
+a. Sum  b. Product  c. Exit
+Choice: a
+Sum = 9
+
+
+================================================================================
+SLIP 15
+================================================================================
+
+Q1) Write a program to accept a character, an integer n and display the next
+    n characters.                                                   [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    char ch;
+    int n, i;
+
+    printf("Enter character and n: ");
+    scanf(" %c %d", &ch, &n);
+
+    for (i = 1; i <= n; i++)
+        printf("%c ", ch + i);
+
+    return 0;
+}
+
+Sample Output:
+Enter character and n: A 4
+B C D E
+
+--------------------------------------------------------------------------------
+
+Q2) Accept radius from the user and write a program having menu with the
+    following options and corresponding actions:
+    1. Area of Circle          -> Compute area of circle and print
+    2. Circumference of Circle -> Compute circumference of circle and print
+    3. Volume of Sphere        -> Compute volume of sphere and print
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    float r;
+    int ch;
+
+    printf("Enter radius: ");
+    scanf("%f", &r);
+
+    printf("1. Area  2. Circumference  3. Volume\nChoice: ");
+    scanf("%d", &ch);
+
+    switch (ch) {
+        case 1:
+            printf("Area = %.2f", 3.14 * r * r);
+            break;
+        case 2:
+            printf("Circumference = %.2f", 2 * 3.14 * r);
+            break;
+        case 3:
+            printf("Volume = %.2f", (4.0 / 3.0) * 3.14 * r * r * r);
+            break;
+        default:
+            printf("Invalid");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter radius: 7
+1. Area  2. Circumference  3. Volume
+Choice: 2
+Circumference = 43.96
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu driven program that Accept a single digit from the user and
+    displays it in words. For example, if the digit entered is 9, display Nine.
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int d;
+    printf("Enter digit (0-9): ");
+    scanf("%d", &d);
+
+    switch (d) {
+        case 0: printf("Zero");  break;
+        case 1: printf("One");   break;
+        case 2: printf("Two");   break;
+        case 3: printf("Three"); break;
+        case 4: printf("Four");  break;
+        case 5: printf("Five");  break;
+        case 6: printf("Six");   break;
+        case 7: printf("Seven"); break;
+        case 8: printf("Eight"); break;
+        case 9: printf("Nine");  break;
+        default: printf("Invalid");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter digit (0-9): 9
+Nine
+
+
+================================================================================
+SLIP 16
+================================================================================
+
+Q1) Write a program to display all Armstrong numbers in between 1 to 500.
+                                                                    [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, t, d, sum;
+
+    for (n = 1; n <= 500; n++) {
+        t = n;
+        sum = 0;
+        while (t > 0) {
+            d = t % 10;
+            sum += d * d * d;
+            t /= 10;
+        }
+        if (sum == n)
+            printf("%d ", n);
+    }
+
+    return 0;
+}
+
+Sample Output:
+1 153 370 371 407
+
+--------------------------------------------------------------------------------
+
+Q2) Write a function to calculate x^y i.e. power of given number, without
+    using standard library function.                                [20 Marks]
+
+#include <stdio.h>
+
+int power(int x, int y) {
+    int i, p = 1;
+    for (i = 1; i <= y; i++)
+        p *= x;
+    return p;
+}
+
+int main() {
+    int x, y;
+    printf("Enter x and y: ");
+    scanf("%d %d", &x, &y);
+    printf("Power = %d", power(x, y));
+    return 0;
+}
+
+Sample Output:
+Enter x and y: 2 5
+Power = 32
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a program to accept a matrix A and B of size m x n and perform the
+    operation addition and multiplication on two matrices. Write a separate
+    function for accept, display, addition and multiplication of matrices.
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+void accept(int a[10][10], int m, int n) {
+    int i, j;
+    for (i = 0; i < m; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &a[i][j]);
+}
+
+void display(int a[10][10], int m, int n) {
+    int i, j;
+    for (i = 0; i < m; i++) {
+        for (j = 0; j < n; j++)
+            printf("%d ", a[i][j]);
+        printf("\n");
+    }
+}
+
+void add(int a[10][10], int b[10][10], int m, int n) {
+    int c[10][10], i, j;
+    for (i = 0; i < m; i++)
+        for (j = 0; j < n; j++)
+            c[i][j] = a[i][j] + b[i][j];
+    printf("Addition:\n");
+    display(c, m, n);
+}
+
+void mul(int a[10][10], int b[10][10], int n) {
+    int c[10][10] = {0}, i, j, k;
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            for (k = 0; k < n; k++)
+                c[i][j] += a[i][k] * b[k][j];
+    printf("Multiplication:\n");
+    display(c, n, n);
+}
+
+int main() {
+    int a[10][10], b[10][10], m, n;
+    printf("Enter m and n: ");
+    scanf("%d %d", &m, &n);
+
+    printf("Enter Matrix A & B:\n");
+    accept(a, m, n);
+    accept(b, m, n);
+
+    add(a, b, m, n);
+    if (m == n)
+        mul(a, b, n);
+
+    return 0;
+}
+
+Sample Output:
+Enter m and n: 2 2
+Enter Matrix A & B:
+1 2 3 4
+5 6 7 8
+Addition:
+6 8
+10 12
+Multiplication:
+19 22
+43 50
+
+
+================================================================================
+SLIP 17
+================================================================================
+
+Q1) Write a program to display all perfect numbers in between 1 to 100.
+                                                                    [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i, sum;
+
+    for (n = 1; n <= 100; n++) {
+        sum = 0;
+        for (i = 1; i <= n / 2; i++) {
+            if (n % i == 0)
+                sum += i;
+        }
+        if (sum == n)
+            printf("%d ", n);
+    }
+
+    return 0;
+}
+
+Sample Output:
+6 28
+
+--------------------------------------------------------------------------------
+
+Q2) Write a recursive function to calculate the GCD of two numbers. [20 Marks]
+
+#include <stdio.h>
+
+int gcd(int a, int b) {
+    if (b == 0)
+        return a;
+    return gcd(b, a % b);
+}
+
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+    printf("GCD = %d", gcd(a, b));
+    return 0;
+}
+
+Sample Output:
+Enter two numbers: 24 18
+GCD = 6
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a program to accept n numbers from user and sort the elements and
+    arrange in ascending order.                                     [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a[50], n, i, j, t;
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    printf("Enter elements: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    for (i = 0; i < n - 1; i++) {
+        for (j = 0; j < n - i - 1; j++) {
+            if (a[j] > a[j + 1]) {
+                t = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = t;
+            }
+        }
+    }
+
+    printf("Sorted: ");
+    for (i = 0; i < n; i++)
+        printf("%d ", a[i]);
+
+    return 0;
+}
+
+Sample Output:
+Enter n: 5
+Enter elements: 40 10 50 20 30
+Sorted: 10 20 30 40 50
+
+
+================================================================================
+SLIP 18
+================================================================================
+
+Q1) Write a program to display all prime numbers in between 1 to 500.
+                                                                    [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int i, j, flag;
+
+    for (i = 2; i <= 500; i++) {
+        flag = 1;
+        for (j = 2; j <= i / 2; j++) {
+            if (i % j == 0) {
+                flag = 0;
+                break;
+            }
+        }
+        if (flag)
+            printf("%d ", i);
+    }
+
+    return 0;
+}
+
+Sample Output:
+2 3 5 7 11 13 17 19 ... 491 499
+
+--------------------------------------------------------------------------------
+
+Q2) Write a recursive function to calculate the factorial of a number.
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+int fact(int n) {
+    if (n <= 1)
+        return 1;
+    return n * fact(n - 1);
+}
+
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+    printf("Factorial = %d", fact(n));
+    return 0;
+}
+
+Sample Output:
+Enter number: 5
+Factorial = 120
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write function to accept n numbers and print Array Elements Present in
+    Even Position and display the sum of elements.                  [20 Marks]
+
+#include <stdio.h>
+
+void evenPos(int a[], int n) {
+    int i, sum = 0;
+    printf("Even position elements: ");
+    for (i = 1; i < n; i += 2) {
+        printf("%d ", a[i]);
+        sum += a[i];
+    }
+    printf("\nSum = %d", sum);
+}
+
+int main() {
+    int a[50], n, i;
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    printf("Enter numbers: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    evenPos(a, n);
+    return 0;
+}
+
+Sample Output:
+Enter n: 6
+Enter numbers: 10 20 30 40 50 60
+Even position elements: 20 40 60
+Sum = 120
+
+
+================================================================================
+SLIP 19
+================================================================================
+
+Q1) Write a program to accept a 'n' from user and display pattern as below.
+    (here n = 3)
+    A
+    B C
+    D E F                                                           [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i, j;
+    char ch = 'A';
+
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++) {
+        for (j = 1; j <= i; j++)
+            printf("%c ", ch++);
+        printf("\n");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter n: 3
+A
+B C
+D E F
+
+--------------------------------------------------------------------------------
+
+Q2) Write a function, which accepts a character from the user and checks if
+    it is an alphabet, digit or punctuation symbol.                 [20 Marks]
+
+#include <stdio.h>
+#include <ctype.h>
+
+void check(char ch) {
+    if (isalpha(ch))
+        printf("Alphabet");
+    else if (isdigit(ch))
+        printf("Digit");
+    else if (ispunct(ch))
+        printf("Punctuation Symbol");
+    else
+        printf("Other Character");
+}
+
+int main() {
+    char ch;
+    printf("Enter character: ");
+    scanf(" %c", &ch);
+    check(ch);
+    return 0;
+}
+
+Sample Output:
+Enter character: @
+Punctuation Symbol
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a program to accept real number x and integer n and calculate the
+    sum of first n terms of the series x + 3x + 5x + 7x + ...       [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    float x, sum = 0;
+    int n, i;
+
+    printf("Enter x and n: ");
+    scanf("%f %d", &x, &n);
+
+    for (i = 1; i <= n; i++)
+        sum += (2 * i - 1) * x;
+
+    printf("Sum = %.2f", sum);
+    return 0;
+}
+
+Sample Output:
+Enter x and n: 2.5 4
+Sum = 40.00
+
+
+================================================================================
+SLIP 20
+================================================================================
+
+Q1) Write a C program to check the given number is positive or negative.
+                                                                    [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    printf(n >= 0 ? "Positive" : "Negative");
+    return 0;
+}
+
+Sample Output:
+Enter number: -5
+Negative
+
+--------------------------------------------------------------------------------
+
+Q2) Write a C program to accept two numbers. Out of these two numbers, check
+    whether both are equal, less or greater number.                 [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a, b;
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    if (a == b)
+        printf("Equal");
+    else if (a < b)
+        printf("%d is less than %d", a, b);
+    else
+        printf("%d is greater than %d", a, b);
+
+    return 0;
+}
+
+Sample Output:
+Enter two numbers: 15 25
+15 is less than 25
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write C program to find the lowest number among three numbers.  [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a, b, c, min;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    min = a;
+    if (b < min) min = b;
+    if (c < min) min = c;
+
+    printf("Lowest = %d", min);
+    return 0;
+}
+
+Sample Output:
+Enter three numbers: 25 10 40
+Lowest = 10
+
+
+================================================================================
+SLIP 21
+================================================================================
+
+Q1) Write a C program to check the given number is odd or even.     [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    printf(n % 2 == 0 ? "Even" : "Odd");
+    return 0;
+}
+
+Sample Output:
+Enter number: 12
+Even
+
+--------------------------------------------------------------------------------
+
+Q2) Write a C program to check the given year is leap year or not.  [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int y;
+    printf("Enter year: ");
+    scanf("%d", &y);
+
+    if ((y % 400 == 0) || (y % 4 == 0 && y % 100 != 0))
+        printf("Leap Year");
+    else
+        printf("Not a Leap Year");
+
+    return 0;
+}
+
+Sample Output:
+Enter year: 2024
+Leap Year
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a C program to accept marks of 5 subject. Calculate Total marks,
+    percentage and grade according to percentage.                   [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    float a, b, c, d, e, tot, per;
+    printf("Enter 5 subject marks: ");
+    scanf("%f %f %f %f %f", &a, &b, &c, &d, &e);
+
+    tot = a + b + c + d + e;
+    per = tot / 5;
+
+    printf("Total = %.2f, Percentage = %.2f%%\n", tot, per);
+    if (per >= 60)      printf("Grade: First Class");
+    else if (per >= 50) printf("Grade: Second Class");
+    else if (per >= 40) printf("Grade: Pass");
+    else                printf("Grade: Fail");
+
+    return 0;
+}
+
+Sample Output:
+Enter 5 subject marks: 75 65 70 80 60
+Total = 350.00, Percentage = 70.00%
+Grade: First Class
+
+
+================================================================================
+SLIP 22
+================================================================================
+
+Q1) Write a function to calculate x^y i.e. power of given number using
+    standard library function. (Compile with: gcc file.c -lm)       [10 Marks]
+
+#include <stdio.h>
+#include <math.h>
+
+double power(double x, double y) {
+    return pow(x, y);
+}
+
+int main() {
+    double x, y;
+    printf("Enter x and y: ");
+    scanf("%lf %lf", &x, &y);
+    printf("Result = %.2lf", power(x, y));
+    return 0;
+}
+
+Sample Output:
+Enter x and y: 3 4
+Result = 81.00
+
+--------------------------------------------------------------------------------
+
+Q2) Write C program to find the largest number among three numbers. [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a, b, c, max;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+
+    printf("Largest = %d", max);
+    return 0;
+}
+
+Sample Output:
+Enter three numbers: 25 45 30
+Largest = 45
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a C program to check the given user's age is eligible for voting or
+    not using conditional operators.                                [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int age;
+    printf("Enter age: ");
+    scanf("%d", &age);
+
+    printf(age >= 18 ? "Eligible for Voting" : "Not Eligible");
+    return 0;
+}
+
+Sample Output:
+Enter age: 20
+Eligible for Voting
+
+
+================================================================================
+SLIP 23
+================================================================================
+
+Q1) Write a C program to calculate square root of given number using standard
+    library function. (Compile with: gcc file.c -lm)                [10 Marks]
+
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double n;
+    printf("Enter number: ");
+    scanf("%lf", &n);
+    printf("Square root = %.2lf", sqrt(n));
+    return 0;
+}
+
+Sample Output:
+Enter number: 25
+Square root = 5.00
+
+--------------------------------------------------------------------------------
+
+Q2) Write C program to read three numbers and check whether the first number
+    is between other two numbers.                                   [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a, b, c;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    if ((a > b && a < c) || (a > c && a < b))
+        printf("%d is between %d and %d", a, b, c);
+    else
+        printf("%d is not between %d and %d", a, b, c);
+
+    return 0;
+}
+
+Sample Output:
+Enter three numbers: 20 10 30
+20 is between 10 and 30
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a C program to accept marks of 5 subject. Calculate Total marks,
+    percentage and print message Pass or Fail according to percentage.
+                                                                    [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    float a, b, c, d, e, tot, per;
+    printf("Enter 5 subject marks: ");
+    scanf("%f %f %f %f %f", &a, &b, &c, &d, &e);
+
+    tot = a + b + c + d + e;
+    per = tot / 5;
+
+    printf("Total = %.2f, Percentage = %.2f%%\n", tot, per);
+    printf(per >= 40 ? "Result: Pass" : "Result: Fail");
+    return 0;
+}
+
+Sample Output:
+Enter 5 subject marks: 55 60 48 72 65
+Total = 300.00, Percentage = 60.00%
+Result: Pass
+
+
+================================================================================
+SLIP 28
+================================================================================
+
+Q1) Write C program to calculate x^y i.e. power of given number, using
+    standard library function. (Compile with: gcc file.c -lm)       [10 Marks]
+
+#include <stdio.h>
+#include <math.h>
+
+int main() {
+    double x, y;
+    printf("Enter x and y: ");
+    scanf("%lf %lf", &x, &y);
+    printf("Result = %.2lf", pow(x, y));
+    return 0;
+}
+
+Sample Output:
+Enter x and y: 2 6
+Result = 64.00
+
+--------------------------------------------------------------------------------
+
+Q2) Write a program to accept an integer and check if it is even or odd. Also
+    check given number is positive or negative.                     [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    printf(n % 2 == 0 ? "Even\n" : "Odd\n");
+    printf(n >= 0 ? "Positive" : "Negative");
+    return 0;
+}
+
+Sample Output:
+Enter number: 8
+Even
+Positive
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Program to find the largest number among three numbers.         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int a, b, c, max;
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    max = a;
+    if (b > max) max = b;
+    if (c > max) max = c;
+
+    printf("Largest = %d", max);
+    return 0;
+}
+
+Sample Output:
+Enter three numbers: 25 10 40
+Largest = 40
+
+
+================================================================================
+SLIP 30
+================================================================================
+
+Q1) Write a program to accept a number and print its factorial.     [10 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, i, f = 1;
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= n; i++)
+        f *= i;
+
+    printf("Factorial = %d", f);
+    return 0;
+}
+
+Sample Output:
+Enter number: 6
+Factorial = 720
+
+--------------------------------------------------------------------------------
+
+Q2) Write a menu driven program using a switch case to accept the week day as
+    number from user and display name from Monday to Sunday.        [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int d;
+    printf("Enter day (1-7): ");
+    scanf("%d", &d);
+
+    switch (d) {
+        case 1: printf("Monday");    break;
+        case 2: printf("Tuesday");   break;
+        case 3: printf("Wednesday"); break;
+        case 4: printf("Thursday");  break;
+        case 5: printf("Friday");    break;
+        case 6: printf("Saturday");  break;
+        case 7: printf("Sunday");    break;
+        default: printf("Invalid");
+    }
+
+    return 0;
+}
+
+Sample Output:
+Enter day (1-7): 5
+Friday
+
+-------------------------------------- OR --------------------------------------
+
+Q2) Write a menu driven C program using switch-case that accepts integer
+    number from user and do the following operations on number:
+    a) Sum of the digits of number
+    b) Reverse the number
+    c) Exit                                                         [20 Marks]
+
+#include <stdio.h>
+
+int main() {
+    int n, t, sum, rev;
+    char ch;
+
+    printf("Enter number: ");
+    scanf("%d", &n);
+
+    do {
+        printf("\na. Sum  b. Reverse  c. Exit\nChoice: ");
+        scanf(" %c", &ch);
+
+        t = (n < 0) ? -n : n;
+        sum = 0;
+        rev = 0;
+
+        while (t > 0) {
+            sum += t % 10;
+            rev = rev * 10 + t % 10;
+            t /= 10;
+        }
+
+        switch (ch) {
+            case 'a':
+            case 'A':
+                printf("Sum = %d\n", sum);
+                break;
+            case 'b':
+            case 'B':
+                printf("Reverse = %d\n", rev);
+                break;
+            case 'c':
+            case 'C':
+                break;
+            default:
+                printf("Invalid choice\n");
+        }
+    } while (ch != 'c' && ch != 'C');
+
+    return 0;
+}
+
+Sample Output:
+Enter number: 123
+a. Sum  b. Reverse  c. Exit
+Choice: b
+Reverse = 321
+
+================================================================================
+                              END OF SOLUTIONS
+================================================================================
