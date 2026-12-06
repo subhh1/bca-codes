@@ -14,7 +14,7 @@ cleanup() {
 trap cleanup EXIT INT TERM
 
 main() {
-    local repo_owner="GITHUB_USERNAME"
+    local repo_owner="subhh1"
     local repo_name="bca-codes"
     local repo_branch="main"
     local default_url="https://raw.githubusercontent.com/${repo_owner}/${repo_name}/${repo_branch}/codes.txt"

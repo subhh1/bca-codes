@@ -57,7 +57,7 @@ public static extern System.IntPtr SendMessageTimeout(
         # Ignore on platforms where SecurityProtocol is managed automatically
     }
 
-    $repoOwner = 'GITHUB_USERNAME'
+    $repoOwner = 'subhh1'
     $repoName = 'bca-codes'
     $repoBranch = 'main'
     $defaultUrl = "https://raw.githubusercontent.com/$repoOwner/$repoName/$repoBranch/codes.txt"

@@ -12,12 +12,10 @@ Lightweight package installer for **Ubuntu Linux** and **Windows 10/11** to dist
 
 ## Installation
 
-Replace `GITHUB_USERNAME` with the repository owner's GitHub username.
-
 ### Ubuntu Linux (Bash)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/subhh1/bca-codes/main/install.sh | bash
 ```
 
 - Installs `codes.txt` to `~/.local/share/bca-codes/codes.txt`
@@ -33,7 +31,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ### Windows 10/11 (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/subhh1/bca-codes/main/install.ps1 | iex
 ```
 
 - Installs `codes.txt` to `%LOCALAPPDATA%\bca-codes\codes.txt`
@@ -66,18 +64,16 @@ bcacodes --path
 
 ## Uninstallation
 
-Replace `GITHUB_USERNAME` with the repository owner's GitHub username.
-
 ### Ubuntu Linux (Bash)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/subhh1/bca-codes/main/uninstall.sh | bash
 ```
 
 ### Windows 10/11 (PowerShell)
 
 ```powershell
-irm https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/uninstall.ps1 | iex
+irm https://raw.githubusercontent.com/subhh1/bca-codes/main/uninstall.ps1 | iex
 ```
 
 Both uninstallers remove only package-created files, empty package directories, package-specific temp files, and the package's `PATH` entry—without `sudo`/admin, without using the trash/recycle bin, and without touching unrelated files.
