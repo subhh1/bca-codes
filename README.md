@@ -1,41 +1,48 @@
 # bca-codes
 
-Lightweight Ubuntu package installer for distributing and viewing BCA C Programming Practical Slip Solutions (`codes.txt`) directly in the terminal.
+Lightweight package installer for **Ubuntu Linux** and **Windows 10/11** to distribute and view BCA C Programming Practical Slip Solutions (`codes.txt`) directly in your terminal.
 
 ## Requirements
 
-- Ubuntu Linux (or any standard Linux distribution with `bash` and `curl`)
-- Internet connection
-- **No `sudo` or root access required**
+- **Ubuntu Linux:** `bash`, `curl`, internet connection (no `sudo` required)
+  - If `curl` is missing: `sudo apt update && sudo apt install -y curl`
+- **Windows 10/11:** PowerShell 5.1+ (built-in) or PowerShell 7+, internet connection (no Administrator privileges required)
 
-If `curl` is not installed on Ubuntu:
-
-```bash
-sudo apt update && sudo apt install -y curl
-```
+---
 
 ## Installation
 
-Replace `GITHUB_USERNAME` with the repository owner's GitHub username and run:
+Replace `GITHUB_USERNAME` with the repository owner's GitHub username.
+
+### Ubuntu Linux (Bash)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/install.sh | bash
 ```
 
-### What the installer does
+- Installs `codes.txt` to `~/.local/share/bca-codes/codes.txt`
+- Installs `bcacodes` to `~/.local/bin/bcacodes`
+- Safely adds `~/.local/bin` to `~/.bashrc` (and `~/.bash_profile` or `~/.profile` if needed) using a marked block (`# >>> bca-codes PATH >>>`) if not already in `PATH`
 
-1. Downloads `codes.txt` over HTTPS and verifies it is a non-empty plain-text file.
-2. Saves `codes.txt` to `~/.local/share/bca-codes/codes.txt`.
-3. Installs the `bcacodes` command to `~/.local/bin/bcacodes`.
-4. If `~/.local/bin` is not already in your `PATH`, safely appends a marked block (`# >>> bca-codes PATH >>>`) to `~/.bashrc` (and `~/.bash_profile` or `~/.profile` if needed) so `bcacodes` works automatically in newly opened terminals.
-
-To use `bcacodes` immediately in the **same** terminal session if `~/.local/bin` was not previously in your `PATH`:
+To use `bcacodes` immediately in the **same** terminal session if `~/.local/bin` was not already on your `PATH`:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-## Usage
+### Windows 10/11 (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/install.ps1 | iex
+```
+
+- Installs `codes.txt` to `%LOCALAPPDATA%\bca-codes\codes.txt`
+- Installs `bcacodes.cmd` to `%LOCALAPPDATA%\bca-codes\bin\bcacodes.cmd`
+- Safely adds `%LOCALAPPDATA%\bca-codes\bin` to your User `PATH` (`HKCU\Environment`) and updates the current PowerShell session `PATH` immediately
+
+---
+
+## Usage (Ubuntu & Windows)
 
 Display the complete `codes.txt` file in your terminal:
 
@@ -55,27 +62,27 @@ Print the path to the installed `codes.txt` file:
 bcacodes --path
 ```
 
-Pipe to a pager such as `less` if you want to scroll through the solutions:
-
-```bash
-bcacodes | less
-```
+---
 
 ## Uninstallation
 
-Remove `bca-codes` cleanly with a single command:
+Replace `GITHUB_USERNAME` with the repository owner's GitHub username.
+
+### Ubuntu Linux (Bash)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/uninstall.sh | bash
 ```
 
-### What the uninstaller does
+### Windows 10/11 (PowerShell)
 
-- Removes `~/.local/share/bca-codes/codes.txt` and `~/.local/share/bca-codes/` (only if empty of unrelated files).
-- Removes `~/.local/bin/bcacodes` (only if managed by `bca-codes`).
-- Removes the `# >>> bca-codes PATH >>>` block from shell startup files (`~/.bashrc`, `~/.profile`, `~/.bash_profile`, `~/.zshrc`), leaving all other configuration intact.
-- Removes any leftover `bca-codes` temporary files.
-- Never uses `sudo` or the trash/recycle bin.
+```powershell
+irm https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/uninstall.ps1 | iex
+```
+
+Both uninstallers remove only package-created files, empty package directories, package-specific temp files, and the package's `PATH` entry—without `sudo`/admin, without using the trash/recycle bin, and without touching unrelated files.
+
+---
 
 ## Repository Structure
 
@@ -83,6 +90,8 @@ curl -fsSL https://raw.githubusercontent.com/GITHUB_USERNAME/bca-codes/main/unin
 bca-codes/
 ├── install.sh
 ├── uninstall.sh
+├── install.ps1
+├── uninstall.ps1
 ├── codes.txt
 ├── README.md
 └── LICENSE
